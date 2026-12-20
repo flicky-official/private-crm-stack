@@ -56,8 +56,16 @@ net_b="$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {
 check "networks differ" bash -c '[[ -n "$1" && -n "$2" && "$1" != "$2" ]]' _ "$net_a" "$net_b"
 
 # 2. Host ports are loopback-only and unique.
-port_bind() { docker port "$(cid "$1" "$2")" 2>/dev/null | grep -qE '^[0-9]+/tcp -> 127\.0\.0\.1:'; }
-nonloop() { docker port "$(cid "$1" "$2")" 2>/dev/null | grep -vE -- '-> 127\.0\.0\.1:' | grep -q .; }
+port_bind() {
+  local out
+  out="$(docker port "$(cid "$1" "$2")" 2>/dev/null)"
+  grep -qE '^[0-9]+/tcp -> 127\.0\.0\.1:' <<<"$out"
+}
+nonloop() {
+  local out
+  out="$(docker port "$(cid "$1" "$2")" 2>/dev/null | grep -vE -- '-> 127\.0\.0\.1:' || true)"
+  [[ -n "$out" ]]
+}
 for n in "$A" "$B"; do
   for s in db redis; do
     if port_bind "$n" "$s" && ! nonloop "$n" "$s"; then pass "$n/$s published on 127.0.0.1 only"; else fail "$n/$s published on 127.0.0.1 only"; fi
@@ -95,7 +103,9 @@ check "probe sanity: A's own Postgres password is accepted" auth_works
 check "B's Postgres password is rejected by A" auth_fails
 
 redis_auth_fails() {
-  ! docker exec "$(cid "$A" redis)" sh -c "redis-cli -a '$(env_val "$B" REDIS_PASSWORD)' --no-auth-warning ping" 2>/dev/null | grep -q PONG
+  local out
+  out="$(docker exec "$(cid "$A" redis)" sh -c "redis-cli -a '$(env_val "$B" REDIS_PASSWORD)' --no-auth-warning ping" 2>/dev/null || true)"
+  [[ "$out" != *PONG* ]]
 }
 check "B's Redis password is rejected by A" redis_auth_fails
 

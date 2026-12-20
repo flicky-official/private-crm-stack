@@ -29,7 +29,9 @@ claimed() {
 
 port_free() {
   local p="$1"
-  if claimed | grep -qx "$p"; then return 1; fi
+  local taken
+  taken="$(claimed)"
+  if grep -qx "$p" <<<"$taken"; then return 1; fi
   if (exec 3<>"/dev/tcp/127.0.0.1/$p") 2>/dev/null; then return 1; fi
   return 0
 }

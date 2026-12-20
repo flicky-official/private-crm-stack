@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+      - name: bash syntax
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+
+      - name: compose config validates (example env)
+        run: docker compose --env-file stack/.env.example -f stack/docker-compose.yml config -q
+
+      - name: compose config fails without required variables
+        run: |
+          if COMPOSE_PROJECT_NAME=x docker compose -f stack/docker-compose.yml config -q 2>/dev/null; then
+            echo "expected failure with missing variables"; exit 1
+          fi
+
+      - name: all published ports are bound to 127.0.0.1
+        run: |
+          docker compose --env-file stack/.env.example -f stack/docker-compose.yml config --format json \
+            | jq -e '[.services[].ports[]? | .host_ip] | length > 0 and all(. == "127.0.0.1")'
+
+      - name: no unpinned image tags
+        run: |
+          bad="$(docker compose --env-file stack/.env.example -f stack/docker-compose.yml config --images \
+            | grep -vE ':v?[0-9]+(\.[0-9]+)+(-[a-z]+)?$' || true)"
+          if [ -n "$bad" ]; then echo "unpinned image(s): $bad"; exit 1; fi
+
+      - name: new-client.sh behaviour
+        run: |
+          bash scripts/new-client.sh ci-one
+          bash scripts/new-client.sh ci-two
+          if bash scripts/new-client.sh ci-one; then echo "should refuse to overwrite"; exit 1; fi
+          test "$(stat -c %a clients/ci-one/.env)" = "600"
+          a="$(grep ^TWENTY_PORT= clients/ci-one/.env)"; b="$(grep ^TWENTY_PORT= clients/ci-two/.env)"
+          test "$a" != "$b"
+          docker compose -p pcs-ci-one --env-file clients/ci-one/.env -f stack/docker-compose.yml config -q
+          git check-ignore -q clients/ci-one/.env
+
+      - name: no secrets or personal paths committed
+        run: |
+          if git grep -nIE '(/home/[a-z]|BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16})' -- . ':!.github'; then
+            echo "found something that looks like a secret or personal path"; exit 1
+          fi
+
+  # Not run in CI: scripts/isolation-check.sh and scripts/test-restore-cycle.sh.
+  # They pull and start real containers and take minutes; they are run manually
+  # (make check / scripts/test-restore-cycle.sh). CI cannot prove runtime isolation,
+  # backup/restore correctness, or that Twenty itself starts.

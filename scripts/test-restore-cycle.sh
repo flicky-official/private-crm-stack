@@ -37,7 +37,8 @@ FILE="$(find "$BACKUP_DIR/$N" -name '*.sql.gz' | head -n1)"
 echo "3. backup made: $(stat -c %s "$FILE") bytes, gzip ok"
 
 dc "$N" down -v >/dev/null 2>&1
-if docker volume ls -q | grep -q "^pcs-${N}_"; then echo "wipe failed: volumes remain" >&2; exit 1; fi
+left="$(docker volume ls -q | grep "^pcs-${N}_" || true)"
+if [[ -n "$left" ]]; then echo "wipe failed: volumes remain" >&2; exit 1; fi
 echo "4. wiped (containers and volumes removed)"
 
 dc "$N" up -d db >/dev/null 2>&1
