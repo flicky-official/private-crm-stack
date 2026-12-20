@@ -57,7 +57,7 @@ Statuses reflect commands that were actually run on one Linux machine with Docke
 | Two clients have different volumes and networks, cannot reach each other's Postgres or Redis, and credentials do not cross | VERIFIED | `make check`: 15 of 15 checks PASS, exit 0, no containers or volumes left behind |
 | Backup, wipe (containers and volumes), restore brings a record back and the Twenty server is healthy again | VERIFIED | `scripts/test-restore-cycle.sh`: PASS |
 | Backup file is valid gzip | VERIFIED | Checked by the script with `gzip -t` |
-| shellcheck clean on all scripts | VERIFIED | shellcheck (stable container image) exit 0 after fixing 4 warnings |
+| shellcheck clean on all scripts | VERIFIED | Exit 0 on shellcheck 0.9.0 (Ubuntu 24.04 package, clean container) and on the current stable container image |
 | Retention deletes backups older than the limit | UNVERIFIED | A single `find -mtime` call; not exercised |
 | Twenty web UI is usable (sign-up, login, creating records in the UI) | UNVERIFIED | Only the server health endpoint was checked |
 | The CI workflow passes on GitHub | UNVERIFIED | Its steps were run locally; the hosted run is not confirmed here |

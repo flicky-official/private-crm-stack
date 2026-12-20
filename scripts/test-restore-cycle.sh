@@ -12,6 +12,7 @@ export BACKUP_DIR
 BACKUP_DIR="$(mktemp -d)"
 MARK="record-$(date -u +%s)"
 
+# shellcheck disable=SC2016  # single quotes on purpose: expanded inside the container
 psql_in() { dc "$N" exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -At -U "$POSTGRES_USER" -d "$POSTGRES_DB"'; }
 
 cleanup() {

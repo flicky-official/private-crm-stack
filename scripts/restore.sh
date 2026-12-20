@@ -23,6 +23,7 @@ dc "$NAME" up -d db
 wait_healthy "$NAME" db 120
 
 # The dump was taken with --clean --if-exists, so it replaces existing objects.
+# shellcheck disable=SC2016  # single quotes on purpose: expanded inside the container
 gzip -dc "$FILE" \
   | dc "$NAME" exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null
 

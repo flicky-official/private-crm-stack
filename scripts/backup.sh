@@ -26,6 +26,7 @@ OUT="$OUT_DIR/$NAME-$STAMP.sql.gz"
 TMP="$OUT.partial"
 
 # Dump runs inside the db container; credentials come from the container env.
+# shellcheck disable=SC2016  # single quotes on purpose: expanded inside the container
 dc "$NAME" exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' \
   | gzip -9 >"$TMP"
 
