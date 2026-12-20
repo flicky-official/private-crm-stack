@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+!stack/.env.example
+clients/
+backups/
+TASK.md
+REVIEW.md
