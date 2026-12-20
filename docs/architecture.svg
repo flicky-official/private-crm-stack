@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-labelledby="t d">
+  <title id="t">private-crm-stack architecture</title>
+  <desc id="d">Two clients run as separate boxed stacks on one host. Each has its own Twenty server, worker, Postgres, Redis, network and volumes. Ports are bound to 127.0.0.1. Dashed lines show cross-client paths that are blocked.</desc>
+  <rect width="960" height="560" rx="16" fill="#050505"/>
+  <text x="32" y="44" fill="#f5f7fa" font-size="16" font-weight="bold">PRIVATE-CRM-STACK</text>
+  <text x="32" y="64" fill="#f5f7fa" fill-opacity="0.6" font-size="11">ONE HOST / ONE COMPOSE PROJECT PER CLIENT / NO PER-SEAT SAAS</text>
+  <rect x="24" y="84" width="912" height="402" rx="12" fill="none" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="40" y="106" fill="#f5f7fa" fill-opacity="0.6" font-size="11">DOCKER HOST (SINGLE MACHINE)</text>
+
+  <rect x="48" y="122" width="408" height="296" rx="10" fill="#101318" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="64" y="146" fill="#6fe3f5" font-size="12" font-weight="bold">CLIENT A</text>
+  <text x="440" y="146" text-anchor="end" fill="#f5f7fa" fill-opacity="0.6" font-size="10">PROJECT PCS-A</text>
+  <rect x="64" y="160" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="76" y="182" fill="#f5f7fa" font-size="12">TWENTY SERVER</text>
+  <text x="76" y="200" fill="#f5f7fa" fill-opacity="0.6" font-size="10">PINNED V2.74.0</text>
+  <rect x="264" y="160" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="276" y="182" fill="#f5f7fa" font-size="12">TWENTY WORKER</text>
+  <text x="276" y="200" fill="#f5f7fa" fill-opacity="0.6" font-size="10">SAME IMAGE</text>
+  <rect x="64" y="256" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="76" y="278" fill="#f5f7fa" font-size="12">POSTGRES</text>
+  <text x="76" y="296" fill="#f5f7fa" fill-opacity="0.6" font-size="10">16.10-ALPINE</text>
+  <rect x="264" y="256" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="276" y="278" fill="#f5f7fa" font-size="12">REDIS</text>
+  <text x="276" y="296" fill="#f5f7fa" fill-opacity="0.6" font-size="10">8.0-ALPINE / PASSWORD</text>
+  <path d="M152 212V256M352 212V256M240 186H264" stroke="#6fe3f5" stroke-width="1.5" fill="none"/>
+  <rect x="64" y="340" width="176" height="60" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="76" y="362" fill="#f5f7fa" font-size="12">VOLUME DB-DATA</text>
+  <text x="76" y="380" fill="#f5f7fa" fill-opacity="0.6" font-size="10">PRIVATE TO A</text>
+  <path d="M152 308V340" stroke="#fff" stroke-opacity="0.2" fill="none"/>
+  <rect x="264" y="340" width="176" height="60" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="276" y="362" fill="#f5f7fa" font-size="12">PORTS 127.0.0.1</text>
+  <text x="276" y="380" fill="#f5f7fa" fill-opacity="0.6" font-size="10">TWENTY / PG / REDIS</text>
+
+
+  <rect x="504" y="122" width="408" height="296" rx="10" fill="#101318" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="520" y="146" fill="#6fe3f5" font-size="12" font-weight="bold">CLIENT B</text>
+  <text x="896" y="146" text-anchor="end" fill="#f5f7fa" fill-opacity="0.6" font-size="10">PROJECT PCS-B</text>
+  <rect x="520" y="160" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="532" y="182" fill="#f5f7fa" font-size="12">TWENTY SERVER</text>
+  <text x="532" y="200" fill="#f5f7fa" fill-opacity="0.6" font-size="10">PINNED V2.74.0</text>
+  <rect x="720" y="160" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="732" y="182" fill="#f5f7fa" font-size="12">TWENTY WORKER</text>
+  <text x="732" y="200" fill="#f5f7fa" fill-opacity="0.6" font-size="10">SAME IMAGE</text>
+  <rect x="520" y="256" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="532" y="278" fill="#f5f7fa" font-size="12">POSTGRES</text>
+  <text x="532" y="296" fill="#f5f7fa" fill-opacity="0.6" font-size="10">16.10-ALPINE</text>
+  <rect x="720" y="256" width="176" height="52" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="732" y="278" fill="#f5f7fa" font-size="12">REDIS</text>
+  <text x="732" y="296" fill="#f5f7fa" fill-opacity="0.6" font-size="10">8.0-ALPINE / PASSWORD</text>
+  <path d="M608 212V256M808 212V256M696 186H720" stroke="#6fe3f5" stroke-width="1.5" fill="none"/>
+  <rect x="520" y="340" width="176" height="60" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="532" y="362" fill="#f5f7fa" font-size="12">VOLUME DB-DATA</text>
+  <text x="532" y="380" fill="#f5f7fa" fill-opacity="0.6" font-size="10">PRIVATE TO B</text>
+  <path d="M608 308V340" stroke="#fff" stroke-opacity="0.2" fill="none"/>
+  <rect x="720" y="340" width="176" height="60" rx="8" fill="#050505" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="732" y="362" fill="#f5f7fa" font-size="12">PORTS 127.0.0.1</text>
+  <text x="732" y="380" fill="#f5f7fa" fill-opacity="0.6" font-size="10">DIFFERENT PORT OFFSET</text>
+
+  <path d="M240 282H456M504 282H520" stroke="#6fe3f5" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+  <rect x="456" y="262" width="48" height="40" rx="6" fill="#101318" stroke="#6fe3f5" stroke-opacity="0.8"/>
+  <text x="480" y="279" text-anchor="middle" fill="#6fe3f5" font-size="9">NO</text>
+  <text x="480" y="292" text-anchor="middle" fill="#6fe3f5" font-size="9">ROUTE</text>
+
+  <rect x="48" y="434" width="864" height="40" rx="8" fill="#101318" stroke="#fff" stroke-opacity="0.2"/>
+  <text x="64" y="458" fill="#f5f7fa" font-size="11">SCRIPTS: NEW-CLIENT / BACKUP / RESTORE / ISOLATION-CHECK</text>
+  <text x="896" y="458" text-anchor="end" fill="#6fe3f5" font-size="11">BACKUPS: PG_DUMP.GZ (SAME DISK UNLESS COPIED OFF)</text>
+
+  <path d="M32 512H72" stroke="#6fe3f5" stroke-width="1.5" fill="none"/>
+  <text x="82" y="516" fill="#f5f7fa" fill-opacity="0.6" font-size="10">INTERNAL CONNECTION</text>
+  <path d="M272 512H312" stroke="#6fe3f5" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+  <text x="322" y="516" fill="#f5f7fa" fill-opacity="0.6" font-size="10">BLOCKED CROSS-CLIENT PATH (TESTED BY ISOLATION-CHECK)</text>
+  <text x="928" y="540" text-anchor="end" fill="#f5f7fa" fill-opacity="0.4" font-size="9">NO TLS / NO HA / SINGLE HOST</text>
+</svg>
