@@ -60,7 +60,7 @@ Statuses reflect commands that were actually run on one Linux machine with Docke
 | shellcheck clean on all scripts | VERIFIED | Exit 0 on shellcheck 0.9.0 (Ubuntu 24.04 package, clean container) and on the current stable container image |
 | Retention deletes backups older than the limit | UNVERIFIED | A single `find -mtime` call; not exercised |
 | Twenty web UI is usable (sign-up, login, creating records in the UI) | UNVERIFIED | Only the server health endpoint was checked |
-| The CI workflow passes on GitHub | UNVERIFIED | Its steps were run locally; the hosted run is not confirmed here |
+| The CI workflow passes on GitHub | VERIFIED | GitHub Actions runs passed on dev and main |
 | Works on macOS, Windows or ARM hosts | UNVERIFIED | Not tried |
 | Restore of a large database or across Twenty versions | UNVERIFIED | Only a small fresh database, same version |
 
